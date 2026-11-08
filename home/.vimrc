@@ -54,6 +54,9 @@ vim.pack.add({
     
     , 'https://codeberg.org/mfussenegger/nvim-dap.git'
     , 'https://github.com/igorlfs/nvim-dap-view'
+    , 'https://codeberg.org/mfussenegger/nvim-dap-python'
+    , 'https://github.com/theHamsta/nvim-dap-virtual-text'
+
 })
 
 require('vim._core.ui2').enable({
@@ -402,7 +405,7 @@ require('lualine').setup {
     section_separators = { left = '', right = ''},
     disabled_filetypes = {
       statusline = {},
-      winbar = {},
+      winbar = {"dap-view", "dap-view-term", "dap-view-hover", "dap-view-help"},
     },
     ignore_focus = {},
     always_divide_middle = true,
@@ -629,6 +632,9 @@ dap.configurations.haskell = {
     extraGhcArgs = {},
   },
 }
+
+require("dap-python").setup("python3")
+require("nvim-dap-virtual-text").setup()
 
 EOF
 

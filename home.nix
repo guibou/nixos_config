@@ -59,7 +59,7 @@ in
 
     # Dev utils
     binutils-unwrapped
-    python3
+    (python3.withPackages(p: [p.debugpy]))
     fd
     perf
     gdb
