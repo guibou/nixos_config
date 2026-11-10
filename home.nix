@@ -12,7 +12,7 @@ in
     (import ./home/neovim.nix { inherit neovim; })
     ./home/firefox.nix
     ./home/timezone-run.nix
-    ./home/ts-dev.nix
+    # ./home/ts-dev.nix
     ./home/teaching.nix
     ./home/theming.nix
     ./home/fish.nix
@@ -22,14 +22,12 @@ in
   home.homeDirectory = "/home/guillaume";
   home.packages = with pkgs; [
     evince
-    hicolor-icon-theme
     ack
     eog
     ffmpeg
     file
 
     imagemagick
-    ispell
     # Mans
     man-pages-posix
     stdmanpages
@@ -37,16 +35,6 @@ in
 
     meld
     pwvucontrol
-
-    # simplescreenrecorder
-
-    # Poulet stuffs
-    # coq
-
-    # glslang
-
-    # network utils
-    nethogs
 
     # Games
     # diablo3.diablo3_nodxtn
@@ -56,7 +44,6 @@ in
     #  cores = [ libretro.mupen64plus libretro.parallel-n64 libretro.pcsx2 ];
     #})
 
-
     # Dev utils
     binutils-unwrapped
     (python3.withPackages(p: [p.debugpy]))
@@ -64,7 +51,6 @@ in
     perf
     gdb
 
-    # hyperfine
     (pkgs.haskell.lib.doJailbreak nix-diff)
     (pkgs.haskell.lib.justStaticExecutables (pkgs.haskell.lib.unmarkBroken (pkgs.haskell.lib.doJailbreak haskellPackages.profiteur)))
     patchelf
@@ -97,13 +83,8 @@ in
 
     haskellPackages.eventlog2html
 
-    sqlite-interactive
-
     nix-tree
     ncdu
-
-    # Navigate json interactively
-    # fx
 
     # Because that's sometime useful, in order to restart i3status
     killall
@@ -115,9 +96,6 @@ in
 
     # Used for cli status
     dmenu-bluetooth
-
-    # for mouse emulation
-    xdotool
 
     glab
 
@@ -247,17 +225,14 @@ in
     btop
     hyperfine
 
-    difftastic
     jjui
 
-    # A few wayland tools
     ansifilter
-    xlsclients
-
-    # C++ dev
-    ccls
 
     transmission_4-gtk
+
+    # default haskell env
+   # (haskellPackages.ghcWithPackages(p: [p.aeson p.haskell-language-server]))
   ];
 
   programs.nix-index = {
