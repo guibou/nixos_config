@@ -45,6 +45,15 @@
 
   #hardware.bumblebee.enable = true;
 
+  # enable bumblebee for steam
+  programs = {
+    steam = {
+      package = pkgs.steam.override {
+        extraPkgs = pkgs': with pkgs'; [ bumblebee primus ];
+      };
+    };
+  };
+
   hardware.nvidia.prime = {
     # Nvidia P620
     intelBusId = "PCI:0:2:0";

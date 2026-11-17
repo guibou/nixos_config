@@ -7,7 +7,7 @@
     ./disko.nix
     ./timezone-run.nix
 
-    ./3551-gpu.nix
+    # ./3551-gpu.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -61,9 +61,6 @@
   programs = {
     steam = {
       enable = true;
-      package = pkgs.steam.override {
-        extraPkgs = pkgs': with pkgs'; [ bumblebee primus ];
-      };
     };
   };
 
