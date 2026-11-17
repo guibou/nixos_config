@@ -58,7 +58,7 @@ handleInput input_bs = do
     Just input -> do
       case input.name of
         "dunst" -> callCommand "set-notification-pause toggle"
-        "tailscaile" -> do
+        "tailscale" -> do
           status <- getCurrentTailscaleStatus
 
           case status of
