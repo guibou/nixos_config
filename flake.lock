@@ -220,10 +220,10 @@
         "userConfig": "userConfig"
       },
       "locked": {
-        "lastModified": 1793336641,
-        "narHash": "sha256-OseytINcJMOCGKc4NKHncOzxIlc+UUwK6XVrl8xwpsc=",
-        "rev": "b63ddb6c2b5f2884abd65ebd17ef2b20b5eae2b2",
-        "revCount": 1624,
+        "lastModified": 1793330262,
+        "narHash": "sha256-jOE0TIYNjhCvrCQbcxZbhGqK6CEL6s1oHiPz8Q0meoE=",
+        "rev": "e1b10cd9d9d043e85e028f74a74dd53980d90c05",
+        "revCount": 1591,
         "type": "git",
         "url": "file:///home/guillaume/jinko/doctor"
       },
@@ -760,11 +760,11 @@
     "haskell-llvm-hs": {
       "flake": false,
       "locked": {
-        "lastModified": 1772362218,
-        "narHash": "sha256-jdyH0VGmQyU2Lav/vETeapuGnHoo2TKYQWok48t8Qis=",
+        "lastModified": 1794917564,
+        "narHash": "sha256-tZg+cS3eXEaRwWYfJLzDSEspnoW8Nnh4lC7Zz+z0iCA=",
         "owner": "novainsilico",
         "repo": "llvm-hs",
-        "rev": "7d66a9cd23a2fd6d3d73e60d8d37a9cd8d313347",
+        "rev": "2bd11f06bba50a3b846a0d9e6f4c7f219a838bd7",
         "type": "github"
       },
       "original": {
@@ -1262,10 +1262,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1794278858,
-        "narHash": "sha256-rkrJwLgLSHBnXfgoSKIDa+2LLGdTqynsV3GAxOTGhUU=",
+        "lastModified": 1794897420,
+        "narHash": "sha256-hMI9Xg+lxS8kbnxIxL/jPQn688dstoxQAcMEbCb1ax0=",
         "ref": "master",
-        "rev": "82ce401aa350502897c3f2e85f384d61cd3b0b6d",
+        "rev": "5b76c5b8eec25fdbce4f43309b3ee10584374a26",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/nix-community/home-manager"
@@ -1372,10 +1372,10 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1794441770,
-        "narHash": "sha256-eESZYur5jV7FC1ORybPx7DZk2yWksbuxN3ifskLyep8=",
+        "lastModified": 1794873795,
+        "narHash": "sha256-oH1+Z/43BzqHjVLg9HBvzrqTf7kxlMMQaR+OO7i11LE=",
         "ref": "master",
-        "rev": "909aad91701893b367c03e8202464cd66c986040",
+        "rev": "3e01a69176c6f2d12afe1d149d3a2f172a746b82",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/nix-community/neovim-nightly-overlay"
@@ -1390,11 +1390,11 @@
     "neovim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1794417882,
-        "narHash": "sha256-Bn6jy6zrjEVDsey2UhYtMdtpNIvHEHwJPAMbbJrICKo=",
+        "lastModified": 1794861130,
+        "narHash": "sha256-MAI/+9FBfcXGp3+a1XLH3sx0UgzwcOe1AzbYeib6MJw=",
         "owner": "neovim",
         "repo": "neovim",
-        "rev": "7f85c2f4856c59a59be78bc550f5b31b11876f4d",
+        "rev": "4ef4bed584a099d03ec7591306c33e1f81e68ae8",
         "type": "github"
       },
       "original": {
@@ -1495,11 +1495,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1794425805,
-        "narHash": "sha256-4s5CRvkYX4oAJVZ+zu2bBKFH2gG2GqN6OKHEWgJr1AY=",
+        "lastModified": 1794906521,
+        "narHash": "sha256-B3ox9O5jQ7/RU2IECjP6MtA0BRqL9+yunGJRow0c1gA=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "b6ca87f78ec5bafc4b2aef7b29803dcf419266af",
+        "rev": "d9da8426d86bd7e937226f5ecef1df1504ead2e8",
         "type": "github"
       },
       "original": {
@@ -1712,10 +1712,10 @@
     },
     "nixpkgs_10": {
       "locked": {
-        "lastModified": 1794285365,
-        "narHash": "sha256-wZbTou+ANeUoN7ojuMBOPU9D4qMZ96MLxcDp2BzmIUY=",
+        "lastModified": 1794705614,
+        "narHash": "sha256-DZ5eNWHA6heAHwkMt1SBtF1p8Lfgi4ivqdqmgxUZkLs=",
         "ref": "nixpkgs-unstable",
-        "rev": "9ac0edc06bfb33e6c0000be79d98ef8d89e26503",
+        "rev": "1c872b8c508bbbfebc1b0b74777ff391ce0a574c",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs"
@@ -1792,16 +1792,16 @@
     },
     "nixpkgs_15": {
       "locked": {
-        "lastModified": 1789784215,
-        "narHash": "sha256-XjtaKEO4XzGNn67jut+AbejA3ysvxIE6t1xwfrGrtRg=",
-        "owner": "nixos",
+        "lastModified": 1794896529,
+        "narHash": "sha256-QEVygrkm+rAvQlVm+pCFnciJ0jT9roq5+4Ahjp5qdmE=",
+        "owner": "guibou",
         "repo": "nixpkgs",
-        "rev": "79054d3cd37190c9c0ba521eda535cd9abfcbcf1",
+        "rev": "86cdf69f6600cc1e318fb610e2a63c089cc76393",
         "type": "github"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "haskell-updates",
+        "owner": "guibou",
+        "ref": "ghc_9142_rc3",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -1917,11 +1917,11 @@
     },
     "nixpkgs_8": {
       "locked": {
-        "lastModified": 1793977579,
-        "narHash": "sha256-WrSODdZFVIs/Hh2NzC0bY+ROByi0bATg8WfePX8dPj8=",
+        "lastModified": 1794644783,
+        "narHash": "sha256-3GnIGIy15bMduoS9RnWqKTmsJLWThla42UFtm0S7+us=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "4fe25e12eb9f4c744966dd3de5a05246cf098601",
+        "rev": "5d2b81a7a3be3e2f832879028e4d60abbf58e9a0",
         "type": "github"
       },
       "original": {
@@ -2000,11 +2000,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794480144,
-        "narHash": "sha256-/4fKGHZ9O7AD/bGiK5JctuG29asdLkB6P+7DG03wics=",
+        "lastModified": 1794923724,
+        "narHash": "sha256-69TWuVSMNF/ye7Ickjq5o0Y/7ZKGBVktQe1cE9MBuRk=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "2873e9e2f09efd4f2f8802bf8db1db8c45974cad",
+        "rev": "68ff8d534760fa6dad3af3242f549365d2928008",
         "type": "github"
       },
       "original": {
@@ -2112,11 +2112,11 @@
         "treefmt-nix": "treefmt-nix_5"
       },
       "locked": {
-        "lastModified": 1793353430,
-        "narHash": "sha256-qhJAP7udzDvcJtl5xaCgCzLT9kQVFn37EjEKIlh/fUs=",
+        "lastModified": 1794923202,
+        "narHash": "sha256-4J3icXNCjCZO+HXauJnKycZi7ISra9jv9SuczkHJPok=",
         "ref": "origin/dev",
-        "rev": "177f5724ba4829c0534076d9c944a804342f875e",
-        "revCount": 25994,
+        "rev": "15bf24173bfb8c81489832198be2fbc0021f718b",
+        "revCount": 26008,
         "type": "git",
         "url": "file:///home/guillaume/jinko/jinko"
       },
