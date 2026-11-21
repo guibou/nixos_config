@@ -69,6 +69,9 @@
           # no more nova (i.e. round corners)
           "browser.nova.enabled" = false;
 
+          # no middle click past
+          "middlemouse.paste" = false;
+
           # TODO: session restore + addons automatic accept + remove all "startup popup"
         };
         extensions.packages = with nur.repos.rycee.firefox-addons; [
