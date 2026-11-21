@@ -64,7 +64,6 @@ handleInput input_bs = do
           case status of
             TailscaleOn -> callProcess "tailscale" ["down"]
             TailscaleOff -> callProcess "tailscale" ["up"]
-            TailscaleLoggedOut -> pure ()
         "volume" -> callCommand "volume-change set-sink-mute @DEFAULT_SINK@ toggle"
         "wireless" -> callProcess "wifi-menu" []
         "bluetooth" -> callProcess "bz-menu" []
@@ -198,18 +197,14 @@ recordingM colors = do
 ps_controler_statusM :: Colors -> IO (Maybe a)
 ps_controler_statusM _ = pure Nothing
 
-data TailscaleStatus = TailscaleOn | TailscaleOff | TailscaleLoggedOut
+data TailscaleStatus = TailscaleOn | TailscaleOff
 
 getCurrentTailscaleStatus = do
-  statusM <- (fmap $ Text.strip . Text.pack) <$> try @IOError (readProcess "tailscale" ["status"] "")
+  statusM <- try @IOError (readProcess "tailscale" ["status"] "")
 
   case statusM of
-    Left _ -> pure TailscaleLoggedOut
-    Right status -> pure $ do
-      if
-        | "Tailscale is stopped" `Text.isInfixOf` status -> TailscaleOff
-        | "Logged out." `Text.isInfixOf` status -> TailscaleLoggedOut
-        | otherwise -> TailscaleOn
+    Left _e -> pure TailscaleOff
+    Right _status -> pure TailscaleOn
 
 tailscaleM :: Colors -> IO (Maybe Item)
 tailscaleM colors = do
@@ -217,7 +212,6 @@ tailscaleM colors = do
 
   let (color, full_text) = case status of
         TailscaleOff -> (colors.foreground, "VPN: OFF")
-        TailscaleLoggedOut -> (colors.important, "VPN: LOGGED OUT")
         TailscaleOn -> (colors.normal, "VPN: ON")
 
   pure $ Just $ Item {name = "tailscale", color = Just color, full_text = full_text}
