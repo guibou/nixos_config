@@ -112,17 +112,18 @@ in
 
     (pkgs.writeScriptBin "volume-change"
       ''
-        PATH=${pkgs.lib.makeBinPath [pkgs.pulseaudio pkgs.dunst pkgs.ack pkgs.gnugrep pkgs.coreutils-full pkgs.gnused]}
-        pactl $@
+        PATH=${pkgs.lib.makeBinPath [pkgs.wireplumber pkgs.dunst pkgs.ack pkgs.gnugrep pkgs.coreutils-full pkgs.gnused pkgs.pcre2]}
+        wpctl $@
 
         # Get the volume percentage
-        volume=$(pactl get-sink-volume @DEFAULT_SINK@ | ack '--output=$1' '([0-9]+)%' | head -n1)
+        v=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+        volume=$(echo $v | ack '--output=$1' '([0-9].[0-9]+)' | head -n1 | sed 's/\.//')
         
         # Get the mute status
-        mute_status=$(pactl get-sink-mute @DEFAULT_SINK@ | ack no)
+        mute_status=$(echo $v | grep MUTED)
         
         # Determine the volume level and store it in the icon variable
-        if [ -z "$mute_status" ]; then
+        if [ -n "$mute_status" ]; then
             icon="muted"
         elif [ "$volume" -le 30 ]; then
             icon="low"
@@ -135,7 +136,7 @@ in
         dunstify -t 2000 -r 1234 -h int:value:$volume -a changeVolume \
                     -i ${pkgs.adwaita-icon-theme}/share/icons/Adwaita/symbolic/status/audio-volume-$icon-symbolic.svg \
                     "Volume" \
-                    "$(pactl get-default-sink | cut -d. -f4 | sed 's/__sink//' | sed 's/__/ /')"
+                    "$(wpctl list audio sinks | grep '*' | pcre2grep -o2 '(.*\.){3}(.*)__sink' | sed 's/__/ /')"
       '')
 
     (pkgs.writeScriptBin "jsonzlib-compress"

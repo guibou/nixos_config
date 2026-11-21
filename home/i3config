@@ -211,9 +211,9 @@ client.background       $foreground
 bindsym XF86MonBrightnessDown exec "notify-brightness-change 4%-"
 bindsym XF86MonBrightnessUp exec "notify-brightness-change +4%"
 
-bindsym XF86AudioRaiseVolume exec "volume-change set-sink-volume @DEFAULT_SINK@ +2%"
-bindsym XF86AudioMute exec "volume-change set-sink-mute @DEFAULT_SINK@ toggle"
-bindsym XF86AudioLowerVolume exec "volume-change set-sink-volume @DEFAULT_SINK@ -2%"
+bindsym XF86AudioRaiseVolume exec "volume-change set-volume @DEFAULT_AUDIO_SINK@ 2%+"
+bindsym XF86AudioMute exec "volume-change set-mute @DEFAULT_AUDIO_SINK@ toggle"
+bindsym XF86AudioLowerVolume exec "volume-change set-volume @DEFAULT_AUDIO_SINK@ 2%-"
 bindsym XF86AudioPlay exec "set-notification-pause toggle"
 
 mode "lock" {

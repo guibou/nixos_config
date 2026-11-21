@@ -64,7 +64,7 @@ handleInput input_bs = do
           case status of
             TailscaleOn -> callProcess "tailscale" ["down"]
             TailscaleOff -> callProcess "tailscale" ["up"]
-        "volume" -> callCommand "volume-change set-sink-mute @DEFAULT_SINK@ toggle"
+        "volume" -> callCommand "volume-change set-mute @DEFAULT_AUDIO_SINK@ toggle"
         "wireless" -> callProcess "wifi-menu" []
         "bluetooth" -> callProcess "bz-menu" []
         _ -> pure ()
