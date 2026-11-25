@@ -202,10 +202,10 @@ in
     (pkgs.writeScriptBin "take-screenshot"
       ''
         PATH=${pkgs.lib.makeBinPath [
-          pkgs.grim pkgs.satty pkgs.wl-clipboard pkgs.coreutils]}
+          pkgs.grim pkgs.satty pkgs.wl-clipboard pkgs.coreutils pkgs.sway pkgs.jq]}
         mkdir  ~/Screenshots
         filename=~/Screenshots/satty-$(date '+%Y%m%d-%H:%M:%S').png 
-        grim -g "0,0 1920x1200" -t ppm - | satty \
+        grim -o $(swaymsg -t get_outputs --raw | jq '.[] | select(.focused == true) | .name' -r) -t ppm - | satty \
            --filename -  \
            --initial-tool crop \
            --fullscreen \
