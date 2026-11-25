@@ -46,7 +46,7 @@ in
 
     # Dev utils
     binutils-unwrapped
-    (python3.withPackages(p: [p.debugpy]))
+    (python3.withPackages (p: [ p.debugpy ]))
     fd
     perf
     gdb
@@ -233,7 +233,7 @@ in
     transmission_4-gtk
 
     # default haskell env
-   # (haskellPackages.ghcWithPackages(p: [p.aeson p.haskell-language-server]))
+    # (haskellPackages.ghcWithPackages(p: [p.aeson p.haskell-language-server]))
   ];
 
   programs.nix-index = {
@@ -264,7 +264,7 @@ in
     package = pkgs.mpv.override {
       # Youtube support is sometime broken (yt-dl) and I really don't care.
       youtubeSupport = false;
-      };
+    };
   };
 
   home.shell = {
@@ -496,6 +496,11 @@ in
       };
       template-aliases = {
         telescope = ''format_short_commit_id(commit_id) ++ " " ++ if(description, description.first_line(), "(no description)") ++ " " ++ bookmarks ++  "\n"'';
+      };
+
+      fix.tools.ormolu = {
+        command = [ "ormolu" "--stdin-input-file" "$path"];
+        patterns = [ "glob:'**/*.hs'" ];
       };
 
       "--scope" = [

@@ -67,7 +67,10 @@
   documentation.man = {
     enable = true;
     cache = {
-      # enable = true;
+      # Disable man cache generation for now, it is slow.
+      # See
+      # https://github.com/nix-community/home-manager/pull/8861
+      # which would dramatically improve the situation.
       enable = false;
       generateAtRuntime = true;
     };

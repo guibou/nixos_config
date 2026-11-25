@@ -208,7 +208,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 vim.lsp.enable('yamlls')
-vim.lsp.enable('black')
 vim.lsp.enable('cssls')
 
 vim.lsp.enable('ts_ls')
@@ -257,7 +256,10 @@ vim.lsp.config('hls', {
 null_ls = require("null-ls")
 null_ls.setup({
   sources = {
+    -- python
     null_ls.builtins.formatting.black,
+    -- javascript
+    null_ls.builtins.formatting.prettier
   },
 })
 
