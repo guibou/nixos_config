@@ -168,10 +168,10 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795168368,
-        "narHash": "sha256-D35n2Q2v1KrlF9LS/pFl8Z3EBMJW6qvPw5q4HMbXXLg=",
+        "lastModified": 1796026689,
+        "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
         "ref": "master",
-        "rev": "44761d4f745b95e037458a0e57133c5700c8e320",
+        "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/nix-community/disko"
@@ -336,11 +336,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793576659,
-        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -721,6 +721,23 @@
         "owner": "novadiscovery",
         "ref": "refactor_userdata",
         "repo": "hmatrix-sundials",
+        "type": "github"
+      }
+    },
+    "haskell-hs-opentelemetry": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795074679,
+        "narHash": "sha256-6lFd52sQcfKUoXyntqRTFRtawJ+jDgWfG29YtfO/VdY=",
+        "owner": "novainsilico",
+        "repo": "hs-opentelemetry",
+        "rev": "ba8242f596ed3d219d64f3ba658b2f03c77fbfda",
+        "type": "github"
+      },
+      "original": {
+        "owner": "novainsilico",
+        "ref": "exception_context",
+        "repo": "hs-opentelemetry",
         "type": "github"
       }
     },
@@ -1263,10 +1280,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1795268568,
-        "narHash": "sha256-1RJm4DEu7YHJv94sjSY7sjqT+kHx/AUwmtUN4dtFBUo=",
+        "lastModified": 1796066311,
+        "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
         "ref": "master",
-        "rev": "6857c7f7c338ad181729c52071386b0d3afa24bc",
+        "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/nix-community/home-manager"
@@ -1373,10 +1390,10 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1795219351,
-        "narHash": "sha256-4nMwD5XHSU5HkG33noW185HJGjx8mvMycXT8pv6xCkE=",
+        "lastModified": 1796169782,
+        "narHash": "sha256-vxs2Ih40gDoqq/0kgKFxY9X4uYP4kKPX1gRae3K5Lpo=",
         "ref": "master",
-        "rev": "fdb1810517e2ada28ec0262a842c6b981fe5df4b",
+        "rev": "fe67d2f1f603112183c40236509405ca0068f0b9",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/nix-community/neovim-nightly-overlay"
@@ -1391,11 +1408,11 @@
     "neovim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795178394,
-        "narHash": "sha256-rCNdqg3CFtY0X3kQax0VMGiw7ltK3NEKnyI9Sw1xGog=",
+        "lastModified": 1796092616,
+        "narHash": "sha256-sQRaw7EzWf9KhkBuJ9RSkdQwhE2NTFR2K9q+aqvFSqs=",
         "owner": "neovim",
         "repo": "neovim",
-        "rev": "f2f87f5fc55fbb4c0307bd775d625515b2de8dea",
+        "rev": "3811b84409ca643c8a0dc2a32951ce096a88179f",
         "type": "github"
       },
       "original": {
@@ -1496,11 +1513,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1795018746,
-        "narHash": "sha256-glQAHvZGgBVjzGIWgIZYSf3X10gvtO2LPR4rtyP/Soc=",
+        "lastModified": 1796139414,
+        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "33475966110df258f52d05ec4d4cd6394637cbb9",
+        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
         "type": "github"
       },
       "original": {
@@ -1554,11 +1571,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1794840529,
-        "narHash": "sha256-ySrWnmZB5UsZTYGHHnBjllT05O5iFjElCRS+mabtfP0=",
+        "lastModified": 1795959198,
+        "narHash": "sha256-HunDlGCH5bjca3BHwRWYAEysLtHazGhqteeKXWH04Pk=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e21fec321d73511849707a7585e4ea155ee4bf40",
+        "rev": "d9479961b0aad699cf4ab2f6b5b4d8751dabeaea",
         "type": "github"
       },
       "original": {
@@ -1713,10 +1730,10 @@
     },
     "nixpkgs_10": {
       "locked": {
-        "lastModified": 1795217999,
-        "narHash": "sha256-Z5mAFcY8XTAaWe+RwTchz4Fx1gwaeQ2WD8A8bKX7njY=",
+        "lastModified": 1796052521,
+        "narHash": "sha256-bUJQB423DC26pCIu4+DcBunRJwoyz7GZxKD/k/NKUjg=",
         "ref": "nixpkgs-unstable",
-        "rev": "680275f0bb6afce84fbac3e75fc47c5f2272400b",
+        "rev": "19160084b0cc42000496021458929aa1b5c34f81",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs"
@@ -1918,11 +1935,11 @@
     },
     "nixpkgs_8": {
       "locked": {
-        "lastModified": 1795155813,
-        "narHash": "sha256-9dFqyDnQ8fKpkdv5pha+S7qR1HXIiJ8Ndkv+CXDzJu8=",
+        "lastModified": 1796052521,
+        "narHash": "sha256-bUJQB423DC26pCIu4+DcBunRJwoyz7GZxKD/k/NKUjg=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "b758f1622588b4d5ce019971748a68be80e5943c",
+        "rev": "19160084b0cc42000496021458929aa1b5c34f81",
         "type": "github"
       },
       "original": {
@@ -2001,11 +2018,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795272177,
-        "narHash": "sha256-dt/7tS7xkba3rr2SlRMYRUUiV99ks6VF90m7w/gQfTw=",
+        "lastModified": 1796183468,
+        "narHash": "sha256-l0hf4teV7Q9CryOi/QnRGNz1ppH5u1BYcrWuye+Nifc=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "9f577b54f0af2849967eca877b93f28b5880c574",
+        "rev": "a6e1c3f1a35a478b562dbe0ebbc6939ce9a56f3c",
         "type": "github"
       },
       "original": {
@@ -2093,6 +2110,7 @@
         "haskell-hedis": "haskell-hedis",
         "haskell-hie-bios": "haskell-hie-bios",
         "haskell-hmatrix-sundials": "haskell-hmatrix-sundials",
+        "haskell-hs-opentelemetry": "haskell-hs-opentelemetry",
         "haskell-kdtree": "haskell-kdtree",
         "haskell-language-server": "haskell-language-server",
         "haskell-llvm-hs": "haskell-llvm-hs",
@@ -2113,11 +2131,11 @@
         "treefmt-nix": "treefmt-nix_5"
       },
       "locked": {
-        "lastModified": 1795072713,
-        "narHash": "sha256-y3Mk3H72J9WazrmVieWCe465EYFnZk2mtwu0BjyrqFY=",
+        "lastModified": 1795787779,
+        "narHash": "sha256-U+aXPOemDa15XLsWlOZeEgcdEmJo63Ahu7+sieVbccY=",
         "ref": "origin/dev",
-        "rev": "15b95ad8a99c74175552383e14b6313448bb5c72",
-        "revCount": 26014,
+        "rev": "b8a34c01cd06138be2085d04a3bbac8c3bdb69a0",
+        "revCount": 26056,
         "type": "git",
         "url": "file:///home/guillaume/jinko/jinko"
       },

@@ -52,7 +52,7 @@ in
     gdb
 
     (pkgs.haskell.lib.doJailbreak nix-diff)
-    (pkgs.haskell.lib.justStaticExecutables (pkgs.haskell.lib.unmarkBroken (pkgs.haskell.lib.doJailbreak haskellPackages.profiteur)))
+    #(pkgs.haskell.lib.justStaticExecutables (pkgs.haskell.lib.unmarkBroken (pkgs.haskell.lib.doJailbreak haskellPackages.profiteur)))
     patchelf
     unzip
 
