@@ -16,7 +16,7 @@ getWindows = do
   output <-
     readCreateProcess
       ( shell
-          "swaymsg -t get_outputs --raw | jq -jr '.[0] | \"\\(.rect.x),\\(.rect.y) \\(.rect.width)x\\(.rect.height) Monitor: \\(.name)\"'"
+          "swaymsg -t get_outputs --raw | jq -jr '.[] | select(.focused == true) | \"\\(.rect.x),\\(.rect.y) \\(.rect.width)x\\(.rect.height) Monitor: \\(.name)\"'"
       )
       ""
 
