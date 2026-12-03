@@ -376,15 +376,76 @@ statusline = {
 }
 require('lsp-progress').setup({})
 
+
+local function get_haskell_module(full_path)
+  local rel_path = vim.fn.fnamemodify(full_path, ':.')
+  local no_ext = rel_path:gsub('%.l?hs$', '')
+
+  local segments = {}
+  -- split into directoryies
+  for segment in no_ext:gmatch('[^/\\]+') do
+    table.insert(segments, segment)
+  end
+
+  local mod_parts = {}
+
+  -- Starts from the back and go backward until there is no matching segment
+  for i = #segments, 1, -1 do
+    if segments[i]:match('^[A-Z]') then
+      table.insert(mod_parts, 1, segments[i])
+    else
+      break
+    end
+  end
+
+  return #mod_parts > 0 and table.concat(mod_parts, '.') or rel_path
+end
+
+local function copy_haskell_module_name(bufnr)
+  local full_path = vim.api.nvim_buf_get_name(bufnr)
+  if full_path == '' then return end
+
+  local result = get_haskell_module(full_path)
+
+  vim.fn.setreg('+', result)
+  vim.fn.setreg('*', result)
+  vim.notify('Copied: ' .. result, vim.log.levels.INFO)
+end
+
+copy_current_file_path = function(bufnr)
+  local full_path = vim.api.nvim_buf_get_name(bufnr)
+  if full_path == '' then return end
+
+  local filename = vim.fn.fnamemodify(full_path, ':.')
+
+  vim.fn.setreg('+', filename)
+  vim.fn.setreg('*', filename)
+  vim.notify('Copied: ' .. filename, vim.log.levels.INFO)
+end
+
+
 winbar = {
   lualine_b = {{'filetype', icon_only = true}, {
       'filename',
       path=1,
-      on_click = function(_nb_of_clicks, _button, _modifiers)
-          local filename = vim.fn.getreg('%')
-          print('copying filename to clipboard: ' .. filename)
-          vim.cmd("call provider#clipboard#Call('set', [ ['" .. filename .. "'], 'v','\"'])")
-      end,
+      on_click =
+            function(_nb_of_clicks, button, _modifiers)
+              -- Get the id of the currently focused window by the mouse
+              -- This is important because I'm used to click on a window which
+              -- in not the one focused and most of the time it does not copy as
+              -- expected.
+
+              local winid = vim.fn.getmousepos().winid
+              if winid == 0 then return end
+              local bufnr = vim.api.nvim_win_get_buf(winid)
+
+              if button == 'l'
+              then
+                copy_current_file_path(bufnr)
+              else
+                copy_haskell_module_name(bufnr)
+              end
+            end,
       }},
       lualine_c = { },
   lualine_a = {},
@@ -637,6 +698,35 @@ dap.configurations.haskell = {
 
 require("dap-python").setup("python3")
 require("nvim-dap-virtual-text").setup()
+
+-- Open the documentation url (http) for the symbol under cursor
+local function open_lsp_doc_url()
+  local params = vim.lsp.util.make_position_params(0, "utf-8")
+
+  vim.lsp.buf_request(0, "textDocument/hover", params, function(err, result, ctx, config)
+    if err or not result or not result.contents then
+      vim.notify("No documentation found", vim.log.levels.WARN)
+      return
+    end
+
+    local lines = vim.lsp.util.convert_input_to_markdown_lines(result.contents)
+    local text = table.concat(lines, "\n")
+
+    -- the url is usually in markdown such as [Documentation](...), so I match until the parethesis
+    local url = text:match("https?://[^)]+")
+
+    if url then
+      vim.ui.open(url)
+      vim.notify("Opened doc for " .. url, vim.log.levels.INFO)
+    else
+      vim.notify("No documenation URL", vim.log.levels.INFO)
+    end
+  end)
+end
+
+-- Création du mapping sur <Leader>j
+vim.keymap.set("n", "<Leader>j", open_lsp_doc_url, { desc = "Ouvrir l'URL de la doc LSP dans le navigateur" })
+
 
 EOF
 
