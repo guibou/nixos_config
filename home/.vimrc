@@ -24,8 +24,6 @@ vim.pack.add({
     -- illuminate symbols under cursor
     'https://github.com/RRethy/vim-illuminate',
 
-    'https://github.com/linrongbin16/lsp-progress.nvim',
-
     --" Images
     -- Clip image directly into neovim
     'https://github.com/HakonHarnes/img-clip.nvim',
@@ -61,7 +59,7 @@ vim.pack.add({
 
 require('vim._core.ui2').enable({
   msg = {
-    targets = { progress = 'msg' },
+    targets = 'msg'
   },
 })
 EOF
@@ -368,13 +366,8 @@ statusline = {
 
   lualine_z = {},
   lualine_y = {},
-  lualine_x = {
-      function()
-        return require('lsp-progress').progress()
-      end
-  }
+  lualine_x = {}
 }
-require('lsp-progress').setup({})
 
 
 local function get_haskell_module(full_path)
@@ -487,12 +480,32 @@ require('lualine').setup {
   extensions = {}
 }
 
--- listen lsp-progress event and refresh lualine
-vim.api.nvim_create_augroup("lualine_augroup", { clear = true })
-vim.api.nvim_create_autocmd("User", {
-  group = "lualine_augroup",
-  pattern = "LspProgressStatusUpdated",
-  callback = require("lualine").refresh,
+-- LSP progress directly in the UI
+vim.api.nvim_create_autocmd('LspProgress', {
+  callback = function(ev)
+    local value = ev.data.params.value
+    if not value then return end
+
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    local client_name = client and client.name or 'LSP'
+    local msg = value.message or ''
+    local title = value.title or ''
+
+    local status = 'running'
+    if value.kind == 'end'
+        then
+        status = 'success'
+        end
+
+    vim.api.nvim_echo({ { ('[%s] %s %s'):format(client_name, title, msg) } }, false, {
+      id = 'lsp.' .. tostring(ev.data.params.token),
+      kind = 'progress',
+      source = 'vim.lsp',
+      title = title,
+      status = status,
+      percent = value.percentage,
+    })
+  end,
 })
 
 local watchfiles = require('vim.lsp._watchfiles')
